@@ -9,7 +9,11 @@ const memories = [
 ];
 
 // Tilt of each layer under the top photo
-const layers = ['rotate-[-2deg]', 'rotate-[5deg]', 'rotate-[-7deg]'];
+const layers = [
+    'rotate-1 group-hover:-translate-y-3 group-hover:rotate-0 group-hover:scale-[1.03]',
+    'rotate-[-4deg] group-hover:-translate-x-6 group-hover:rotate-[-9deg]',
+    'rotate-[5deg] group-hover:translate-x-6 group-hover:rotate-[10deg]',
+];
 
 const buttonClass =
     'border border-[#2a1c15]/50 px-4 py-2 transition-colors hover:bg-[#2a1c15] hover:text-[#ede3d4] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#8c3b3b]';
@@ -23,8 +27,9 @@ export default function Memories() {
     return (
         <section
             id="memories"
-            className="scroll-mt-32 overflow-hidden bg-[#ddd3ca] px-4 py-10 font-['Inter',sans-serif] text-[#2a1c15] md:scroll-mt-[84px] md:px-10 md:py-16"
+            className="section-space bg-[#ddd3ca] overflow-hidden font-['Inter',sans-serif] text-[#2a1c15]"
         >
+            <div className="mx-auto max-w-[1200px]">
             <header className="flex items-end justify-between gap-4 border-b border-[#2a1c15]/20 pb-4">
                 <div>
                     <h2 className="font-['Bodoni_Moda',serif] text-4xl font-semibold md:text-6xl">MEMORIES</h2>
@@ -47,29 +52,23 @@ export default function Memories() {
                 </div>
             </header>
 
-            <div className="mt-8 grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+            <div className="mt-8 grid items-center gap-8 md:mt-12 md:gap-12 md:grid-cols-[1.3fr_1fr]">
                 {/* Photo pile on a wooden table */}
-                <div
-                    className="flex justify-center px-6 py-12 shadow-[inset_0_2px_20px_rgba(36,20,15,0.6)]"
-                    style={{
-                        background:
-                            'repeating-linear-gradient(90deg, transparent 0 118px, rgba(20,10,5,0.45) 118px 120px), repeating-linear-gradient(2deg, #5a3d2a 0 7px, #64452f 7px 11px, #553826 11px 19px)',
-                    }}
-                >
+                <div className="flex justify-center px-8 py-8">
                     <button
                         type="button"
                         onClick={() => go(1)}
                         aria-label="Show next photo"
-                        className="relative aspect-[5/4] w-full max-w-[460px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#ede3d4]"
+                        className="group relative aspect-[5/4] w-full max-w-[460px] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#8c3b3b]"
                     >
                         {memories.map((memory, i) => {
                             const depth = (i - active + total) % total; // 0 = top of the pile
                             return (
                                 <span
                                     key={memory.photo}
-                                    className={`absolute inset-0 bg-[#fbf8f2] p-2 pb-8 shadow-[0_10px_20px_-4px_rgba(20,10,5,0.7)] transition-all duration-500 motion-reduce:transition-none md:p-3 md:pb-10 ${
-                                        depth === 0 ? 'rotate-1' : layers[(depth - 1) % layers.length]
-                                    } ${depth > 3 ? 'opacity-0' : ''}`}
+                                    className={`absolute inset-0 bg-[#fbf8f2] p-2 pb-8 shadow-[0_10px_20px_-6px_rgba(36,20,15,0.5)] transition-all duration-500 ease-out motion-reduce:transition-none md:p-3 md:pb-10 ${
+                                        layers[depth] ?? 'opacity-0'
+                                    }`}
                                     style={{ zIndex: total - depth }}
                                 >
                                     <span
@@ -103,6 +102,7 @@ export default function Memories() {
                         <button type="button" onClick={() => go(1)} className={buttonClass}>NEXT →</button>
                     </div>
                 </div>
+            </div>
             </div>
         </section>
     );

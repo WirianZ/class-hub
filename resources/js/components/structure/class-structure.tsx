@@ -70,13 +70,13 @@ export default function ClassStructure() {
     return (
         <section
             id="structure"
-            className="relative overflow-hidden px-6 py-10 text-[#2a1c15] md:px-16"
+            className="section-space relative overflow-hidden text-[#2a1c15]"
             style={{
                 backgroundImage:
                     'linear-gradient(#ddd3ca,transparent 15%,transparent 85%,#ddd3ca), radial-gradient(ellipse at 60% 45%,#f3e4cc,#ddd0bc 55%,#d3c4ae)',
             }}
         >
-            <div className="mb-10">
+            <div className="absolute inset-x-0 top-6 md:top-10">
                 <Divider />
             </div>
 
@@ -101,7 +101,7 @@ export default function ClassStructure() {
                     </div>
                 </header>
 
-                <div className="relative mt-8 [container-type:inline-size] md:aspect-[1062/480]">
+                <div className="relative mt-10 [container-type:inline-size] md:aspect-[1062/480]">
                     {/* Garis hierarki (desktop) */}
                     <svg
                         viewBox="0 0 1062 480"
@@ -163,9 +163,10 @@ export default function ClassStructure() {
                 </div>
             </div>
 
-            <div className="mt-10">
+            <div className="absolute inset-x-0 bottom-6 md:bottom-10">
                 <Divider />
             </div>
         </section>
     );
+
 }

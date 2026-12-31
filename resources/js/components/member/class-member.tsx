@@ -27,7 +27,7 @@ export default function ClassMember() {
     return (
         <section
             id="members"
-            className="scroll-mt-32 bg-[#ddd3ca] px-4 py-10 font-['Inter',sans-serif] text-[#2a1c15] md:scroll-mt-[84px] md:px-10 md:py-16"
+            className="section-space bg-[#ddd3ca] font-['Inter',sans-serif] text-[#2a1c15]"    
         >
             <header className="border-b border-[#2a1c15]/20 pb-4 text-center">
                 <h2 className="font-['Bodoni_Moda',serif] text-4xl font-semibold md:text-6xl">Class Member</h2>
@@ -36,7 +36,7 @@ export default function ClassMember() {
 
             {/* Papan mading */}
             <ul
-                className="mt-8 flex flex-wrap justify-center gap-x-4 gap-y-8 border border-[#8c3b3b]/60 bg-[#b99a78] px-3 py-10 shadow-[inset_0_2px_14px_rgba(36,20,15,0.3)] md:gap-x-8 md:gap-y-12 md:px-8"
+                className="mt-10 flex flex-wrap justify-center gap-x-4 gap-y-8 border border-[#8c3b3b]/60 bg-[#b99a78] px-3 py-10 shadow-[inset_0_2px_14px_rgba(36,20,15,0.3)] md:gap-x-8 md:gap-y-12 md:px-8"
                 style={{
                     backgroundImage:
                         'radial-gradient(rgba(74,53,36,0.28) 1px, transparent 1.5px), radial-gradient(rgba(237,227,212,0.3) 1px, transparent 1.5px)',
@@ -44,10 +44,10 @@ export default function ClassMember() {
                 }}
             >
                 {members.map((member, i) => (
-                    <li
-                        key={member.photo}
-                        className={`relative w-[calc(50%-0.5rem)] max-w-[160px] bg-[#fbf8f2] p-1.5 shadow-[0_10px_18px_-6px_rgba(36,20,15,0.55)] transition-transform hover:z-10 hover:rotate-0 motion-reduce:transition-none sm:w-[140px] md:w-[160px] md:p-2 ${tilts[i % tilts.length]}`}
-                    >
+                        <li
+                            key={member.photo}
+                            className={`relative w-[calc(50%-0.5rem)] max-w-[160px] origin-top bg-[#fbf8f2] p-1.5 shadow-[0_10px_18px_-6px_rgba(36,20,15,0.55)] transition-all duration-300 hover:z-10 hover:-translate-y-2 hover:scale-105 hover:rotate-0 hover:shadow-[0_18px_28px_-8px_rgba(36,20,15,0.65)] motion-safe:hover:animate-sway motion-reduce:transition-none sm:w-[140px] md:w-[160px] md:p-2 ${tilts[i % tilts.length]}`}
+                        >
                         {/* Thumbtack */}
                         <span
                             aria-hidden="true"

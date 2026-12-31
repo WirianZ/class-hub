@@ -36,7 +36,7 @@ export default function Navbar() {
                     </svg>
                     <span className="border-l border-[#2a1c15]/20 pl-3">
                         <span className="block font-['Bodoni_Moda',serif] text-lg leading-tight font-semibold">
-                            Class XII-A
+                            Class XI A
                         </span>
                         <span className="block font-['DM_Mono',monospace] text-[9px] tracking-[0.25em] text-[#8c3b3b]">
                             CLASS JOURNAL

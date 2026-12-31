@@ -39,18 +39,65 @@
     from { transform: scaleX(0); }
     to { transform: scaleX(1); }
 }
+/* Intro disembunyikan kalau reduced motion; harus di atas media query */
+.preloader {
+    display: none;
+}
 
 @media (prefers-reduced-motion: no-preference) {
+    :root {
+        --intro-delay: 1.5s;
+    }
+    .preloader {
+        display: grid;
+        animation: preloader-lift 0.7s var(--intro-delay) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+    }
+    .preloader-stamp {
+        animation: stamp-press 0.6s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
     .nav-intro .nav-card {
-        animation: nav-card 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: nav-card 0.6s var(--intro-delay) cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .nav-intro .nav-left {
-        animation: nav-from-center-left 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: nav-from-center-left 0.8s calc(var(--intro-delay) + 0.6s) cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .nav-intro .nav-right {
-        animation: nav-from-center-right 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: nav-from-center-right 0.8s calc(var(--intro-delay) + 0.6s) cubic-bezier(0.22, 1, 0.36, 1) both;
     }
     .nav-intro .nav-line {
-        animation: nav-line 0.8s 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+        animation: nav-line 0.8s calc(var(--intro-delay) + 0.6s) cubic-bezier(0.22, 1, 0.36, 1) both;
     }
+}
+
+/* Jarak antar section: ubah di sini saja */
+@utility section-space {
+    padding: 4rem 1rem;
+    scroll-margin-top: 8rem;
+    @media (width >= 48rem) {
+        padding: 6rem 2.5rem;
+        scroll-margin-top: 84px;
+    }
+}
+
+/* Gradasi: warna akhir tiap section = warna awal section berikutnya */
+@utility bg-hero {
+    background: linear-gradient(#ddd3ca 30%, #e6d3ba);
+}
+@utility bg-structure {
+    background: linear-gradient(#e6d3ba, #f4e7d1 45%, #d9d3c5);
+}
+@utility bg-members {
+    background: linear-gradient(#d9d3c5, #c5d1d3 50%, #dad1c6);
+}
+@utility bg-memories {
+    background: linear-gradient(#dad1c6, #e5ccc0 50%, #d2b5a5);
+}
+
+@keyframes stamp-press {
+    from { opacity: 0; transform: scale(1.8) rotate(8deg); }
+    to { opacity: 1; transform: rotate(-8deg); }
+}
+
+@keyframes preloader-lift {
+    to { transform: translateY(-100%); visibility: hidden; }
 }

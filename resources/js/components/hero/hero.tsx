@@ -8,7 +8,9 @@ export default function Hero({ image }: { image: string }) {
     const [done, setDone] = useState(false);
 
     useEffect(() => {
-        const timer = setTimeout(() => setDone(true), 1200);
+        // Tunggu intro selesai dulu (intro tidak tampil kalau reduced motion)
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const timer = setTimeout(() => setDone(true), reduced ? 1200 : 2700);
         return () => clearTimeout(timer);
     }, []);
 
