@@ -54,7 +54,7 @@ export default function Memories() {
 
             <div className="mt-8 grid items-center gap-8 md:mt-12 md:gap-12 md:grid-cols-[1.3fr_1fr]">
                 {/* Photo pile on a wooden table */}
-                <div className="flex justify-center px-8 py-8">
+                <div className="relative flex justify-center border border-[#8c6f55]/30 bg-[#ede3d4] bg-[linear-gradient(rgba(76,112,128,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(76,112,128,0.14)_1px,transparent_1px)] bg-[size:24px_24px] px-10 py-12 shadow-md md:px-14">
                     <button
                         type="button"
                         onClick={() => go(1)}

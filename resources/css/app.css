@@ -101,3 +101,10 @@
 @keyframes preloader-lift {
     to { transform: translateY(-100%); visibility: hidden; }
 }
+
+/* Scroll halus saat link diklik */
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}

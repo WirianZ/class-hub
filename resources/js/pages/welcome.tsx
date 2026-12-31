@@ -1,4 +1,5 @@
 import Preloader from '../components/intro/preloader';
+import Reveal from '../components/motion/reveal';
 import Hero from '../components/hero/hero';
 import Navbar from '../components/hero/navbar';
 import ClassStructure from '../components/structure/class-structure';
@@ -34,13 +35,21 @@ export default function Welcome() {
                 </footer>
             </div>
 
-            <ClassStructure />
+            <Reveal>
+                <ClassStructure />
+            </Reveal>
 
-            <ClassMember />
+            <Reveal>
+                <ClassMember />
+            </Reveal>
 
-            <Memories />
+            <Reveal>
+                <Memories />
+            </Reveal>
 
-            <Footer />
+            <Reveal>
+                <Footer />
+            </Reveal>
         </>
     );
 }
