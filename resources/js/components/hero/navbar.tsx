@@ -69,18 +69,18 @@ export default function Navbar() {
                     </svg>
                     <span className="border-l border-[#2a1c15]/20 pl-2">
                         <span className="block font-['Bodoni_Moda',serif] text-sm leading-tight font-semibold tracking-normal">
-                            Class XII-A
+                            Class XI-A
                         </span>
                         <span className="block text-[8px] tracking-[0.25em] text-[#8c3b3b]">CLASS JOURNAL</span>
                     </span>
                 </a>
 
-                <nav className="nav-left flex gap-3 md:order-1 md:gap-8">
+                <nav className="nav-left hidden md:flex gap-3 md:order-1 md:gap-8">
                     {link('', 'Home')}
                     {link('structure', 'Class Structure')}
                 </nav>
 
-                <nav className="nav-right flex items-center gap-3 justify-self-end md:order-3 md:gap-8">
+                <nav className="nav-right hidden md:flex items-center gap-3 justify-self-end md:order-3 md:gap-8">
                     {link('members', 'Members')}
                     {link('memories', 'Memories')}
                 </nav>

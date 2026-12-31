@@ -8,7 +8,7 @@ const memories = [
     { title: 'Ordinary Tuesday', date: 'October 2025', place: 'Back row', story: 'Nothing special happened, and we miss it anyway.', photo: '/images/memories/04.jpg' },
 ];
 
-// Tilt of each layer under the top photo
+// Tilt of each layer in the pile, and how it spreads on hover (0 = top)
 const layers = [
     'rotate-1 group-hover:-translate-y-3 group-hover:rotate-0 group-hover:scale-[1.03]',
     'rotate-[-4deg] group-hover:-translate-x-6 group-hover:rotate-[-9deg]',
@@ -29,7 +29,6 @@ export default function Memories() {
             id="memories"
             className="section-space bg-[#ddd3ca] overflow-hidden font-['Inter',sans-serif] text-[#2a1c15]"
         >
-            <div className="mx-auto max-w-[1200px]">
             <header className="flex items-end justify-between gap-4 border-b border-[#2a1c15]/20 pb-4">
                 <div>
                     <h2 className="font-['Bodoni_Moda',serif] text-4xl font-semibold md:text-6xl">MEMORIES</h2>
@@ -52,8 +51,8 @@ export default function Memories() {
                 </div>
             </header>
 
-            <div className="mt-8 grid items-center gap-8 md:mt-12 md:gap-12 md:grid-cols-[1.3fr_1fr]">
-                {/* Photo pile on a wooden table */}
+            <div className="mt-10 grid items-center gap-10 md:grid-cols-[1.3fr_1fr]">
+                {/* Photo pile */}
                 <div className="relative flex justify-center border border-[#8c6f55]/30 bg-[#ede3d4] bg-[linear-gradient(rgba(76,112,128,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(76,112,128,0.14)_1px,transparent_1px)] bg-[size:24px_24px] px-10 py-12 shadow-md md:px-14">
                     <button
                         type="button"
@@ -72,7 +71,7 @@ export default function Memories() {
                                     style={{ zIndex: total - depth }}
                                 >
                                     <span
-                                        className="block h-full w-full bg-cover bg-center"
+                                        className="block h-full w-full bg-contain bg-center bg-no-repeat"
                                         style={{ backgroundImage: `url(${memory.photo}), linear-gradient(160deg,#8a7250,#4a3524)` }}
                                     />
                                 </span>
@@ -102,7 +101,6 @@ export default function Memories() {
                         <button type="button" onClick={() => go(1)} className={buttonClass}>NEXT →</button>
                     </div>
                 </div>
-            </div>
             </div>
         </section>
     );

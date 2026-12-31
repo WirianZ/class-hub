@@ -46,7 +46,7 @@ export default function Footer() {
                             aria-hidden="true"
                             className="grid h-28 w-24 rotate-3 place-content-center justify-self-start border-4 border-dotted border-[#8c6f55]/60 bg-[#f1e8d8] text-center text-[#8c3b3b] md:justify-self-end"
                         >
-                            <p className="font-['Bodoni_Moda',serif] text-2xl font-semibold">XII-A</p>
+                            <p className="font-['Bodoni_Moda',serif] text-2xl font-semibold">XI-A</p>
                             <p className={mono}>POST</p>
                         </div>
                     </div>

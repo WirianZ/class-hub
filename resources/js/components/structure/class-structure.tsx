@@ -35,26 +35,23 @@ function Stamp({ member }: { member: (typeof members)[number] }) {
     return (
         <li
             style={position}
-            className={`group w-40 justify-self-center drop-shadow-md md:absolute md:top-[var(--y)] md:left-[var(--x)] md:w-[13.56%] ${member.mobile}`}
+            className={`group w-full max-w-40 justify-self-center drop-shadow-md md:absolute md:top-[var(--y)] md:left-[var(--x)] md:w-[13.56%] ${member.mobile}`}
         >
             {/* Terangkat */}
             <div className="transition-transform duration-300 group-hover:-translate-y-2 motion-reduce:transition-none">
                 {/* Bergoyang */}
                 <div className="origin-top motion-safe:group-hover:animate-sway">
-                    <div className="aspect-[144/182] bg-[#f1e8d8] p-1.5" style={{ mask: perforation }}>
+                    <div className="aspect-[144/196] bg-[#f1e8d8] p-1.5" style={{ mask: perforation }}>
                         <div className="flex h-full flex-col border border-[#8c6f55]/40 p-[4%]">
                             <div
                                 role="img"
                                 aria-label={member.name}
-                                className="relative flex-1 bg-cover bg-center sepia-[0.25]"
+                                className="relative flex-1 bg-contain bg-center bg-no-repeat sepia-[0.25]"
                                 style={{
                                     backgroundImage: `url(/images/structure/${member.photo}.jpg), linear-gradient(160deg,#d9bc98,#a88663)`,
                                 }}
-                            >
-                                <p className={`${mono} absolute inset-x-0 bottom-0 bg-[#2a1c15]/45 px-1 py-1 text-center text-[9px] leading-tight text-[#f1e8d8]/85 md:text-[0.85cqw]`}>
-                                    {member.role}
-                                </p>
-                            </div>
+                             />
+                            <p className={`${mono} mt-1 bg-[#2a1c15]/60 px-1 py-1 text-center text-[9px] leading-tight text-[#f1e8d8]/85 md:text-[0.85cqw]`}>{member.role}</p>
                             <p className="pt-1.5 pb-0.5 text-center font-['Cormorant_Garamond',serif] text-base leading-tight font-semibold md:text-[1.65cqw]">
                                 {member.name}
                             </p>
@@ -168,5 +165,4 @@ export default function ClassStructure() {
             </div>
         </section>
     );
-
 }

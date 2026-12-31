@@ -20,7 +20,7 @@ export default function Preloader() {
         >
             <div className="preloader-stamp grid size-44 place-content-center rounded-full border-2 border-current text-center font-['DM_Mono',monospace] tracking-widest outline-1 -outline-offset-8 outline-current">
                 <p className="text-[10px]">CLASS POST</p>
-                <p className="font-['Bodoni_Moda',serif] text-3xl font-semibold tracking-normal">XII-A</p>
+                <p className="font-['Bodoni_Moda',serif] text-3xl font-semibold tracking-normal">XI-A</p>
                 <p className="text-[10px]">AIR MAIL</p>
             </div>
             <span className="absolute inset-x-0 bottom-0 h-3 bg-[repeating-linear-gradient(135deg,#9a4a45_0_10px,#ede3d4_10px_17px,#4c7080_17px_27px,#ede3d4_27px_34px)]" />

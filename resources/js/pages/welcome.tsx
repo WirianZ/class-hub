@@ -1,11 +1,11 @@
-import Preloader from '../components/intro/preloader';
-import Reveal from '../components/motion/reveal';
 import Hero from '../components/hero/hero';
+import Preloader from '../components/intro/preloader';
 import Navbar from '../components/hero/navbar';
 import ClassStructure from '../components/structure/class-structure';
 import ClassMember from '../components/member/class-member';
 import Memories from '../components/memories/memories';
 import Footer from '../components/footer/footer';
+import Reveal from '../components/motion/reveal';
 
 export default function Welcome() {
     return (
@@ -19,7 +19,7 @@ export default function Welcome() {
 
             <Navbar />
 
-            <div className="flex min-h-svh flex-col bg-[#ddd3ca] px-4 font-['Inter',sans-serif] text-[#2a1c15] md:h-[calc(100svh-84px)] md:min-h-[556px] md:px-10">
+            <div className="flex flex-col bg-[#ddd3ca] px-4 font-['Inter',sans-serif] text-[#2a1c15] md:px-10">
                 <Hero image="/images/hero.jpeg" />
 
                 <footer className="grid grid-cols-2 items-center gap-2 py-5 font-['DM_Mono',monospace] text-[11px] tracking-widest md:grid-cols-3">
